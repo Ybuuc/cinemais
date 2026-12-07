@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Кіру · CINEMA IS{% endblock %}{% block content %}
+<div class="form-card narrow"><h1>Жүйеге кіру</h1><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><label>Логин<input name="username" required autofocus></label><label>Құпиясөз<input type="password" name="password" required></label><button class="button full">Кіру</button></form>{% if demo_accounts %}<p class="muted">Мысал: user / user123</p>{% endif %}</div>
+{% endblock %}
+

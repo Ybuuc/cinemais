@@ -1,0 +1,10 @@
+b /home/claude/proj/orig/app.py:270
+c
+where
+p request.method
+p sorted(request.form.keys())
+p request.form.get("username", "<<KEY MISSING>>")
+n
+where
+p error
+q

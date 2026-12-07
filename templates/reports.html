@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Есептер · CINEMA IS{% endblock %}
+
+{% block content %}
+<h1>Сату есебі</h1>
+
+<p class="muted">
+  Барлық уақыт бойынша көрсеткіштер.
+</p>
+
+<div class="stats">
+  <div>
+    <span>Барлық билет</span>
+    <strong>{{ summary['tickets'] }}</strong>
+  </div>
+
+  <div>
+    <span>Сатылды</span>
+    <strong>{{ summary['sold'] }}</strong>
+  </div>
+
+  <div>
+    <span>Бронь</span>
+    <strong>{{ summary['booked'] }}</strong>
+  </div>
+
+  <div>
+    <span>Түсім</span>
+    <strong>{{ '%.2f'|format(revenue) }} ₸</strong>
+  </div>
+</div>
+
+<section class="schedule-group">
+  <h2>Күндер бойынша сату</h2>
+
+  <p class="muted">
+    Төлем жасалған күн бойынша, UTC+5.
+    Броньдар мен қабылданбаған төлемдер түсімге кірмейді.
+  </p>
+
+  {% if by_day %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Төлем күні</th>
+          <th>Сатылған билет</th>
+          <th>Онлайн</th>
+          <th>Касса</th>
+          <th>Онлайн түсім</th>
+          <th>Касса түсімі</th>
+          <th>Барлық түсім</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for day in by_day %}
+        <tr>
+          <td>{{ day['payment_day'] }}</td>
+          <td>{{ day['sold'] }}</td>
+          <td>{{ day['online_count'] }}</td>
+          <td>{{ day['cash_count'] }}</td>
+
+          <td>
+            {{ '%.2f'|format(day['online_revenue']) }} ₸
+          </td>
+
+          <td>
+            {{ '%.2f'|format(day['cash_revenue']) }} ₸
+          </td>
+
+          <td>
+            {{ '%.2f'|format(day['revenue']) }} ₸
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Әзірге сәтті төлемдер жоқ.</p>
+  {% endif %}
+</section>
+
+<section class="schedule-group">
+  <h2>Фильмдер бойынша</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Фильм</th>
+          <th>Билеттер: сатылған + бронь</th>
+          <th>Түсім</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for row in by_movie %}
+        <tr>
+          <td>{{ row['title'] }}</td>
+          <td>{{ row['tickets'] }}</td>
+
+          <td>
+            {{ '%.2f'|format(row['revenue']) }} ₸
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

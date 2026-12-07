@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Касса · CINEMA IS{% endblock %}
+
+{% block content %}
+<h1>Кассалық сату</h1>
+
+<div class="form-card">
+  {% if showtimes %}
+  <form method="get" action="{{ url_for('cashier') }}">
+    <label>
+      Сеанс
+
+      <select name="showtime_id" required>
+        <option
+          value=""
+          {% if selected is none %}selected{% endif %}
+          disabled
+        >
+          Сеансты таңдаңыз
+        </option>
+
+        {% for s in showtimes %}
+        <option
+          value="{{ s['id'] }}"
+          {% if s['id'] == selected %}selected{% endif %}
+        >
+          {{ s['title'] }} —
+          {{ s['show_date'] }} {{ s['show_time'] }} —
+          {{ s['hall'] }} зал
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <button type="submit" class="button ghost">
+      {{ 'Орындарды жаңарту'
+         if selected_showtime
+         else 'Бос орындарды көрсету' }}
+    </button>
+  </form>
+  {% else %}
+  <p>Сатуға қолжетімді алдағы сеанстар жоқ.</p>
+  {% endif %}
+
+  {% if selected_showtime %}
+  <section
+    id="cashier-seat-results"
+    class="cashier-results"
+    aria-live="polite"
+  >
+    <h2>{{ selected_showtime['title'] }}</h2>
+
+    <p>
+      {{ selected_showtime['show_date'] }} ·
+      {{ selected_showtime['show_time'] }} ·
+      {{ selected_showtime['hall'] }} зал
+    </p>
+
+    <p class="availability-count">
+      Бос орындар жаңартылды.
+      Қолжетімді: <strong>{{ seats|length }}</strong>
+    </p>
+
+    {% if seats %}
+    <form
+      method="post"
+      action="{{ url_for('cashier', showtime_id=selected) }}"
+    >
+      <input
+        type="hidden"
+        name="_csrf"
+        value="{{ csrf_token }}"
+      >
+
+      <input
+        type="hidden"
+        name="showtime_id"
+        value="{{ selected }}"
+      >
+
+      <label>
+        Клиенттің аты
+
+        <input
+          name="customer_name"
+          minlength="2"
+          maxlength="100"
+          value="{{ request.form.get('customer_name', '') }}"
+          required
+        >
+      </label>
+
+      <label>
+        Бос орын
+
+        <select name="seat_id" required>
+          <option value="" disabled selected>
+            Орынды таңдаңыз
+          </option>
+
+          {% for seat in seats %}
+          <option value="{{ seat['id'] }}">
+            {{ seat['row_label'] }}{{ seat['seat_number'] }}
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <button type="submit" class="button">
+        Қолма-қол сату
+      </button>
+    </form>
+    {% else %}
+    <p>
+      Бұл сеансқа барлық орын сатылған немесе брондалған.
+    </p>
+    {% endif %}
+  </section>
+
+  {% elif showtimes %}
+  <p class="field-help">
+    Сеансты таңдап, «Бос орындарды көрсету» батырмасын басыңыз.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

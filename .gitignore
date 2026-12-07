@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.idea/
+.venv/
+instance/*.db
+*.pyc
+
+instance/.secret_key
+# CI test reports
+.coverage
+coverage.xml
+htmlcov/
+reports/
+junit.xml

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}{% block title %}Тест төлемі · CINEMA IS{% endblock %}{% block content %}
+<p><b>{{ ticket['title'] }}</b> · {{ ticket['row_label'] }}{{ ticket['seat_number'] }} · {{ '%.2f'|format(ticket['price']) }} ₸</p>
+<div class="demo-data">
+  <strong>Төлем деректерін енгізу ережелері</strong>
+
+  <ul>
+    <li>Карта нөмірі: кез келген 16 цифр.</li>
+    <li>Карта иесі: өзіңіз таңдаған аты-жөні.</li>
+    <li>Мерзімі: өтіп кетпеген ай мен жыл, MM/YY пішімінде.</li>
+    <li>CVV: кез келген үш цифр.</li>
+  </ul>
+
+  <p>
+    Деректердің пішімі дұрыс болса, төлем сәтті деп есептеледі.
+  </p>
+</div>
+<form method="post" autocomplete="off">
+<input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<label>Карта иесі<input name="cardholder" minlength="2" maxlength="100" placeholder="IVAN IVANOV" required></label>
+<label for="card-number">Карта нөмірі</label>
+
+<input
+  id="card-number"
+  name="card_number"
+  type="text"
+  inputmode="numeric"
+  pattern="(?:[0-9]{16}|[0-9]{4}(?: [0-9]{4}){3})"
+  placeholder="4242 4242 4242 4242"
+  aria-describedby="card-number-help"
+  required
+>
+
+<p id="card-number-help" class="field-help" aria-live="polite">
+  16 цифр енгізіңіз. Бос орындар автоматты түрде қойылады.
+</p>
+    <div class="form-row"><label>Мерзімі<input name="expiry" maxlength="5" pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="MM/YY" required></label><label>CVV<input name="cvv" type="password" inputmode="numeric" minlength="3" maxlength="3" pattern="[0-9]{3}" required></label></div>
+<button class="button full">{{ '%.2f'|format(ticket['price']) }} ₸ — тест төлемі</button></form>
+<p class="field-help">
+  Белгілі бір карта, аты-жөні немесе CVV талап етілмейді.
+  Енгізілген деректердің пішімі мен картаның жарамдылық мерзімі тексеріледі.
+</p>
+<script src="{{ url_for('static', filename='payment.js') }}" defer></script>
+{% endblock %}

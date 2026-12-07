@@ -1,0 +1,48 @@
+{% extends 'base.html' %}{% block title %}Сеанстар · CINEMA IS{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow">КИНОТЕАТРДЫ БАСҚАРУ ЖҮЙЕСІ</p><h1>Фильмді таңдаңыз.<br><span>Орынды брондаңыз.</span></h1><p>Сеанстар, онлайн төлем және билеттер — бір жүйеде.</p></section>
+<div class="grid cards">
+{% for s in showtimes %}
+  <article class="card"><div class="badge">{{ s['age_limit'] }}+</div><h2>{{ s['title'] }}</h2><p>{{ s['genre'] }} · {{ s['duration'] }} мин</p><div class="meta"><span>{{ s['show_date'] }} · {{ s['show_time'] }}</span><span>{{ s['hall'] }} зал</span></div><div class="card-bottom"><strong>{{ '%.2f'|format(s['price']) }} ₸</strong><a class="button" href="{{ url_for('showtime_detail',showtime_id=s['id']) }}">Орын таңдау</a></div></article>
+{% else %}
+<p>
+  Алдағы сеанстар әзірге жоқ.
+  Өткен сеанстар төмендегі мұрағатта көрсетілген.
+</p>
+{% endfor %}
+  {% if past_showtimes %}
+<details class="showtime-archive">
+  <summary>
+    Басталған және өткен сеанстар — {{ past_showtimes|length }}
+  </summary>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Фильм</th>
+          <th>Күні</th>
+          <th>Уақыты</th>
+          <th>Зал</th>
+          <th>Күйі</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for s in past_showtimes %}
+        <tr>
+          <td>{{ s['title'] }}</td>
+          <td>{{ s['show_date'] }}</td>
+          <td>{{ s['show_time'] }}</td>
+          <td>{{ s['hall'] }}</td>
+          <td>{{ s['state_label'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</details>
+{% endif %}
+</div>
+{% endblock %}
+

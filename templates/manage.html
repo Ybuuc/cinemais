@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% block title %}Басқару · CINEMA IS{% endblock %}{% block content %}
+<h1>Фильмдер мен сеанстар</h1><div class="two-col"><div class="form-card"><h2>Фильм қосу</h2><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="movie"><label>Атауы<input name="title" maxlength="150" required></label><label>Жанры<input name="genre" maxlength="60" required></label><div class="form-row"><label>Ұзақтығы<input name="duration" type="number" min="1" max="600" required></label><label>Жас шектеуі<input name="age_limit" type="number" min="0" max="21" value="12" required></label></div><label>Сипаттама<textarea name="description" maxlength="2000"></textarea></label><button class="button">Фильм қосу</button></form></div><div class="form-card"><h2>Сеанс қосу</h2><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="action" value="showtime"><label>Фильм<select name="movie_id">{% for m in movies %}<option value="{{ m['id'] }}">{{ m['title'] }}</option>{% endfor %}</select></label><div class="form-row"><label>Зал<select name="hall"><option>A</option><option>B</option><option>C</option></select></label><label>Бағасы<input name="price" type="number" min="1" max="100000" step="0.01" required></label></div><div class="form-row"><label>Күні<input name="show_date" type="date" required></label><label>Уақыты<input name="show_time" type="time" required></label></div><button class="button">Сеанс қосу</button></form></div></div>
+{% for heading, rows in [
+  ("Алдағы сеанстар", upcoming_showtimes),
+  ("Басталған және өткен сеанстар", past_showtimes),
+  ("Қолжетімсіз сеанстар", unavailable_showtimes)
+] %}
+<section class="schedule-group">
+  <h2>{{ heading }} — {{ rows|length }}</h2>
+
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Фильм</th>
+          <th>Күні</th>
+          <th>Уақыты</th>
+          <th>Зал</th>
+          <th>Бағасы</th>
+          <th>Күйі</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for s in rows %}
+        <tr>
+          <td>{{ s['title'] }}</td>
+          <td>{{ s['show_date'] }}</td>
+          <td>{{ s['show_time'] }}</td>
+          <td>{{ s['hall'] }}</td>
+          <td>{{ '%.2f'|format(s['price']) }} ₸</td>
+          <td>{{ s['state_label'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Бұл бөлімде сеанс жоқ.</p>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% endblock %}
+

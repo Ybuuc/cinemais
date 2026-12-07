@@ -1,0 +1,21 @@
+# Талдау үшін кеңейтілген Ruff профилі (жоба конфигурациясынан қатаңырақ)
+line-length = 100
+target-version = "py310"
+exclude = [".git", ".idea", ".venv", "instance"]
+
+[lint]
+select = ["E", "W", "F", "C90", "B", "S", "SIM", "PL", "N", "UP", "RET", "I", "ANN", "PERF", "RUF", "D1"]
+# RUF001-003: қазақша/кириллица мәтіндері үшін жалған ескертулер (мақсатты түрде қолданылатын әріптер)
+# S101: assert тек тесттерде; ANN401: Any тыйым салынбаған
+ignore = ["RUF001", "RUF002", "RUF003", "ANN401", "D203", "D213"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "PLR2004", "ANN", "D1"]
+
+[lint.pylint]
+max-args = 5
+max-branches = 12
+max-statements = 50

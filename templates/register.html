@@ -1,0 +1,44 @@
+{% extends 'base.html' %}{% block title %}Тіркелу · CINEMA IS{% endblock %}{% block content %}
+<div class="form-card narrow"><h1>Көрерменді тіркеу</h1>
+<form method="post">
+<input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<label>
+  Логин
+  <input
+    name="username"
+    minlength="3"
+    maxlength="30"
+    pattern="[A-Za-z][A-Za-z0-9_]{2,29}"
+    autocomplete="username"
+    placeholder="oraz_dimash"
+    value="{{ request.form.get('username', '') }}"
+    required
+  >
+</label>
+<p class="field-help">
+  3–30 таңба; бірінші таңба латын әрпі; тек латын әріптері, сандар және _.
+</p>
+    <label>
+  Тегі және аты
+  <input
+    name="full_name"
+    minlength="5"
+    maxlength="100"
+    autocomplete="name"
+    placeholder="Ораз Димаш"
+    value="{{ request.form.get('full_name', '') }}"
+    required
+  >
+</label>
+
+<p class="field-help">
+  Тегіңіз бен атыңызды бір бос орынмен бөліп енгізіңіз.
+  Мысалы: Ораз Димаш.
+  Сөздердің алдында немесе соңында артық бос орын болмауы тиіс.
+</p>
+    <label>Құпиясөз<input type="password" name="password" minlength="8" maxlength="64" autocomplete="new-password" required></label>
+<p class="field-help">8–64 ASCII таңба; кемінде бір латын әрпі мен сан. Бос орынсыз.</p>
+<label>Құпиясөзді қайталау<input type="password" name="password_confirm" minlength="8" maxlength="64" autocomplete="new-password" required></label>
+<button class="button full">Аккаунт құру</button>
+</form></div>
+{% endblock %}

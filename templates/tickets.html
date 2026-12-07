@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Менің билеттерім · CINEMA IS{% endblock %}{% block content %}
+<h1>Менің билеттерім</h1><div class="stack">{% for t in tickets %}<article class="ticket"><div><span class="status {{ t['status']|lower }}">{{ t['status'] }}</span><h2>{{ t['title'] }}</h2><p>{{ t['show_date'] }} · {{ t['show_time'] }} · {{ t['hall'] }} зал</p><strong>{{ t['row_label'] }}{{ t['seat_number'] }} орын · {{ '%.2f'|format(t['price']) }} ₸</strong></div><div class="actions">{% if t['status']=='BOOKED' %}<a class="button" href="{{ url_for('pay_ticket',ticket_id=t['id']) }}">Төлеу</a><form method="post" action="{{ url_for('cancel_ticket',ticket_id=t['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="button ghost">Бас тарту</button></form>{% else %}<span class="paid">✓ Төленді</span>{% endif %}</div></article>{% else %}<div class="empty">Сізде әзірге билет жоқ.</div>{% endfor %}</div>
+{% endblock %}
+

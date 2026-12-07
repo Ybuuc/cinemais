@@ -1,0 +1,12 @@
+b /home/claude/proj/orig/validators.py:12
+c
+where
+p value
+p repr(value)
+p bool(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{2,29}", value))
+n
+n
+r
+up
+p sorted(request.form.keys())
+q

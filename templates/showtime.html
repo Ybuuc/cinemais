@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}{{ showtime['title'] }} · CINEMA IS{% endblock %}{% block content %}
+<div class="page-head"><div><p class="eyebrow">{{ showtime['genre'] }} · {{ showtime['age_limit'] }}+</p><h1>{{ showtime['title'] }}</h1><p>{{ showtime['show_date'] }} · {{ showtime['show_time'] }} · {{ showtime['hall'] }} зал · {{ '%.2f'|format(showtime['price']) }} ₸</p></div></div>
+<div class="screen">ЭКРАН</div><div class="seat-map">
+{% for seat in seats %}
+  {% if seat['ticket_id'] %}<span class="seat occupied" title="Бос емес">{{ seat['row_label'] }}{{ seat['seat_number'] }}</span>
+  {% elif not can_book %}<span class="seat occupied">{{ seat['row_label'] }}{{ seat['seat_number'] }}</span>{% elif g.user %}<form method="post" action="{{ url_for('book',showtime_id=showtime['id'],seat_id=seat['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="seat">{{ seat['row_label'] }}{{ seat['seat_number'] }}</button></form>
+  {% else %}<a class="seat" href="{{ url_for('login') }}">{{ seat['row_label'] }}{{ seat['seat_number'] }}</a>{% endif %}
+{% endfor %}</div><div class="legend"><span><i class="free"></i>Бос</span><span><i class="busy"></i>Бос емес</span></div>
+{% endblock %}
+

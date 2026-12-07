@@ -1,0 +1,468 @@
+{
+ "loc": {
+  "app.py": {
+   "total": 805,
+   "blank": 82,
+   "comment": 3,
+   "code": 720
+  },
+  "validators.py": {
+   "total": 154,
+   "blank": 36,
+   "comment": 9,
+   "code": 109
+  }
+ },
+ "functions": [
+  {
+   "file": "app.py",
+   "name": "safe_next_url",
+   "line": 20,
+   "length": 10,
+   "cc": 6,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "create_app",
+   "line": 32,
+   "length": 770,
+   "cc": 4,
+   "args": 1,
+   "nested_def": true
+  },
+  {
+   "file": "app.py",
+   "name": "get_db",
+   "line": 62,
+   "length": 6,
+   "cc": 2,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "close_db",
+   "line": 70,
+   "length": 4,
+   "cc": 2,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "seed_database",
+   "line": 75,
+   "length": 49,
+   "cc": 8,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "init_db",
+   "line": 125,
+   "length": 4,
+   "cc": 1,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "inject_helpers",
+   "line": 134,
+   "length": 4,
+   "cc": 2,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "load_user_and_check_csrf",
+   "line": 140,
+   "length": 26,
+   "cc": 13,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "response_headers",
+   "line": 168,
+   "length": 5,
+   "cc": 1,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "transaction",
+   "line": 175,
+   "length": 9,
+   "cc": 2,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "available_showtime",
+   "line": 185,
+   "length": 20,
+   "cc": 6,
+   "args": 3,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "owned_booking",
+   "line": 206,
+   "length": 12,
+   "cc": 4,
+   "args": 2,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "login_required",
+   "line": 219,
+   "length": 10,
+   "cc": 1,
+   "args": 1,
+   "nested_def": true
+  },
+  {
+   "file": "app.py",
+   "name": "roles_required",
+   "line": 230,
+   "length": 12,
+   "cc": 1,
+   "args": 0,
+   "nested_def": true
+  },
+  {
+   "file": "app.py",
+   "name": "log_action",
+   "line": 243,
+   "length": 6,
+   "cc": 2,
+   "args": 2,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "get_schedule",
+   "line": 250,
+   "length": 55,
+   "cc": 6,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "index",
+   "line": 307,
+   "length": 8,
+   "cc": 1,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "register",
+   "line": 317,
+   "length": 29,
+   "cc": 4,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "login",
+   "line": 348,
+   "length": 30,
+   "cc": 11,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "logout",
+   "line": 381,
+   "length": 6,
+   "cc": 1,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "showtime_detail",
+   "line": 389,
+   "length": 23,
+   "cc": 3,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "book",
+   "line": 415,
+   "length": 13,
+   "cc": 2,
+   "args": 2,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "my_tickets",
+   "line": 431,
+   "length": 14,
+   "cc": 1,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "cancel_ticket",
+   "line": 448,
+   "length": 8,
+   "cc": 1,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "pay_ticket",
+   "line": 459,
+   "length": 31,
+   "cc": 5,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "cashier",
+   "line": 493,
+   "length": 83,
+   "cc": 11,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "manage",
+   "line": 579,
+   "length": 70,
+   "cc": 11,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "manage_users",
+   "line": 652,
+   "length": 32,
+   "cc": 9,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "reports",
+   "line": 687,
+   "length": 73,
+   "cc": 1,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "handle_error",
+   "line": 769,
+   "length": 2,
+   "cc": 1,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "handle_server_error",
+   "line": 773,
+   "length": 8,
+   "cc": 1,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "invalid_stored_data",
+   "line": 783,
+   "length": 4,
+   "cc": 1,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "database_error",
+   "line": 789,
+   "length": 10,
+   "cc": 2,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "wrapped",
+   "line": 221,
+   "length": 6,
+   "cc": 3,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "app.py",
+   "name": "decorator",
+   "line": 231,
+   "length": 9,
+   "cc": 1,
+   "args": 1,
+   "nested_def": true
+  },
+  {
+   "file": "app.py",
+   "name": "wrapped",
+   "line": 234,
+   "length": 4,
+   "cc": 2,
+   "args": 0,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "username",
+   "line": 13,
+   "length": 6,
+   "cc": 2,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "person_name",
+   "line": 21,
+   "length": 11,
+   "cc": 7,
+   "args": 2,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "password",
+   "line": 34,
+   "length": 12,
+   "cc": 5,
+   "args": 2,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "integer",
+   "line": 48,
+   "length": 7,
+   "cc": 3,
+   "args": 3,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "text",
+   "line": 57,
+   "length": 10,
+   "cc": 5,
+   "args": 3,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "price",
+   "line": 69,
+   "length": 10,
+   "cc": 4,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "show_datetime",
+   "line": 81,
+   "length": 12,
+   "cc": 5,
+   "args": 2,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "card_number",
+   "line": 95,
+   "length": 12,
+   "cc": 2,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "expiry",
+   "line": 109,
+   "length": 8,
+   "cc": 4,
+   "args": 2,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "payment",
+   "line": 119,
+   "length": 19,
+   "cc": 2,
+   "args": 1,
+   "nested_def": false
+  },
+  {
+   "file": "validators.py",
+   "name": "full_name",
+   "line": 140,
+   "length": 15,
+   "cc": 5,
+   "args": 1,
+   "nested_def": false
+  }
+ ],
+ "duplicates": [
+  [
+   {
+    "file": "app.py",
+    "from": 494,
+    "to": 497
+   },
+   {
+    "file": "app.py",
+    "from": 653,
+    "to": 656
+   }
+  ],
+  [
+   {
+    "file": "app.py",
+    "from": 729,
+    "to": 732
+   },
+   {
+    "file": "app.py",
+    "from": 739,
+    "to": 742
+   }
+  ]
+ ],
+ "duplicated_lines": 16
+}
